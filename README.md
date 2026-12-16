@@ -234,4 +234,5 @@ Feedstock Maintainers
 =====================
 
 * [@arkkln](https://github.com/arkkln/)
+* [@baszalmstra](https://github.com/baszalmstra/)
 
