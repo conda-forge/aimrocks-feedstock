@@ -1,0 +1,71 @@
+schema_version: 1
+
+context:
+  name: aimrocks
+  version: "0.5.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/aimhubio/aimrocks/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: aeb24aaf0a0e10381bdd950b30e55319c10b4515351cf9d3e8fcc2e74065e719
+
+build:
+  number: 2
+  skip: win
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then: python
+    - if: build_platform != target_platform
+      then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: cython
+    - ${{ stdlib('c') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - if: unix
+      then: make
+  host:
+    - python
+    - pip
+    - setuptools >=25
+    - cython
+    - rocksdb ==6.29.5
+    # NOTE(hadim): we include those rocksdb compression libs since they are not included implicitely.
+    - lz4-c
+    - snappy
+    - zstd
+    - bzip2
+    - zlib
+  run:
+    - python
+
+tests:
+  - python:
+      imports:
+        - aimrocks
+      pip_check: true
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - pip
+        - pytest
+    script:
+      - pytest -v tests/
+
+about:
+  summary: aimrocks — python/cython bindings for RocksDB.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/aimhubio/aimrocks
+
+extra:
+  recipe-maintainers:
+    - arkkln
+    - baszalmstra

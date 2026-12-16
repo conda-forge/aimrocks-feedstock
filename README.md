@@ -234,7 +234,5 @@ Feedstock Maintainers
 =====================
 
 * [@arkkln](https://github.com/arkkln/)
-
-
-<!-- dummy commit to enable rerendering -->
+* [@baszalmstra](https://github.com/baszalmstra/)
 
